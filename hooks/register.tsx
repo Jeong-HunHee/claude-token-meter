@@ -45,8 +45,48 @@ const resetText = (iso: string, nowMs: number) => {
   return isToday ? time : `${d.getMonth() + 1}/${d.getDate()} ${time}`
 }
 
+type Rate = { kind: string; percentUsed: number; resetsAt?: string }
+
+// The plan limits' line. A window whose reset time has passed has started
+// over, so it shows 0% without a reset time.
+const limitsText = (rates: readonly Rate[], nowMs: number) => {
+  const parts = rates.map(r => {
+    const name = LIMIT_NAMES[r.kind] ?? r.kind
+    const isOver = r.resetsAt !== undefined && Date.parse(r.resetsAt) <= nowMs
+    const percent = isOver ? 0 : r.percentUsed
+    const reset = r.resetsAt && !isOver ? `   ↻ ${resetText(r.resetsAt, nowMs)}` : ''
+    return `${name} ${bar(percent)} ${percent}%${reset}`
+  })
+  return parts.length > 0 ? parts.join(SEP) : null
+}
+
+// Shown in a new conversation before its first instruction ends.
+const WAITING = `이번  첫 지시를 기다리는 중${SEP}누적  0 입력 · 0 출력`
+
 export const register: Register = on => {
   let turn = empty()
+
+  // A new conversation shows the band at once: the last plan limits any
+  // conversation saw (kept across conversations), until its first turn ends.
+  on('session.start', async ($, e, next) => {
+    const result = await next(e)
+    try {
+      const nowMs = await $.clock.now()
+      let rates: Rate[] = []
+      try {
+        rates = (await $.session.usage()).rateLimits.map(r => ({ kind: r.kind, percentUsed: r.percentUsed, resetsAt: r.resetsAt }))
+      } catch {
+        // no usage figures yet
+      }
+      if (rates.length === 0) rates = ((await $.store.get('rateLimits')) as Rate[] | undefined) ?? []
+      const limitLine = limitsText(rates, nowMs)
+      if ((await read($, last)) === null) await update($, last, () => WAITING)
+      if (limitLine !== null && (await read($, limits)) === null) await update($, limits, () => limitLine)
+    } catch {
+      // the band waits for the first turn instead
+    }
+    return result
+  })
   // The session cost when the instruction began, to show what it alone cost.
   let costAtStart: number | undefined
 
@@ -89,12 +129,9 @@ export const register: Register = on => {
       const usage = await $.session.usage()
       usd = usage.cost?.usd
       const nowMs = await $.clock.now()
-      const parts = usage.rateLimits.map(r => {
-        const name = LIMIT_NAMES[r.kind] ?? r.kind
-        const reset = r.resetsAt ? `   ↻ ${resetText(r.resetsAt, nowMs)}` : ''
-        return `${name} ${bar(r.percentUsed)} ${r.percentUsed}%${reset}`
-      })
-      if (parts.length > 0) limitLine = parts.join(SEP)
+      const rates: Rate[] = usage.rateLimits.map(r => ({ kind: r.kind, percentUsed: r.percentUsed, resetsAt: r.resetsAt }))
+      limitLine = limitsText(rates, nowMs)
+      if (rates.length > 0) await $.store.set('rateLimits', rates)
     } catch {
       // no usage figures: show tokens alone
     }
@@ -106,7 +143,6 @@ export const register: Register = on => {
       (usd !== undefined ? ` · $${usd.toFixed(2)}` : '')
     const line = now + SEP + all
 
-    $.ui.status(line)
     await update($, last, () => line)
     if (limitLine !== null) await update($, limits, () => limitLine)
     return result
