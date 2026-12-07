@@ -38,19 +38,19 @@ Claude Code 입력창에 차례로 입력하세요.
 
 ```
 /plugin marketplace add Jeong-HunHee/claude-token-meter
-/plugin install token-meter@hunhee-mods
+/plugin install token-meter@maveon
 ```
 
 터미널에서는 이렇게 해도 돼요.
 
 ```
 claude plugin marketplace add Jeong-HunHee/claude-token-meter
-claude plugin install token-meter@hunhee-mods --scope user
+claude plugin install token-meter@maveon --scope user
 ```
 
 설치한 뒤 앱을 다시 시작하고, 지시를 하나 끝내면 표시가 나타나요.
 
-예전에 `token-meter@my-mods`로 설치했다면, 아래처럼 지우고 다시 설치하세요.
+예전 이름(`my-mods` 또는 `hunhee-mods`)으로 설치했다면, 그 이름으로 아래처럼 지우고 다시 설치하세요. 예를 들어 `my-mods`였다면:
 
 ```
 /plugin uninstall token-meter@my-mods
@@ -62,8 +62,8 @@ claude plugin install token-meter@hunhee-mods --scope user
 ## 잠깐 끄기 / 다시 켜기
 
 ```
-claude plugin disable token-meter@hunhee-mods
-claude plugin enable token-meter@hunhee-mods
+claude plugin disable token-meter@maveon
+claude plugin enable token-meter@maveon
 ```
 
 끄거나 켠 뒤에는 앱을 다시 시작하세요.
@@ -73,15 +73,15 @@ claude plugin enable token-meter@hunhee-mods
 Claude Code 입력창에 차례로 입력하세요.
 
 ```
-/plugin uninstall token-meter@hunhee-mods
-/plugin marketplace remove hunhee-mods
+/plugin uninstall token-meter@maveon
+/plugin marketplace remove maveon
 ```
 
 터미널에서는 이렇게 해도 돼요.
 
 ```
-claude plugin uninstall token-meter@hunhee-mods
-claude plugin marketplace remove hunhee-mods
+claude plugin uninstall token-meter@maveon
+claude plugin marketplace remove maveon
 ```
 
 1. 첫 줄은 모드를 지워요.
