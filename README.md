@@ -19,7 +19,7 @@ A Claude Code mod that shows, above the prompt, the tokens and cost of each inst
 |---|---|
 | 이번 | 방금 끝난 지시 하나에 쓴 입력·출력 토큰, 모델 요청 횟수, 금액 |
 | 누적 | 이 세션에서 지금까지 쓴 토큰과 금액 |
-| 5시간 / 주간 | 요금제 사용 한도를 얼마나 썼는지와 다시 채워지는 시각(한국 시간) |
+| 5시간 / 주간 | 요금제 사용 한도를 얼마나 썼는지와 다시 채워지는 시각(내 컴퓨터 시간대 기준) |
 
 - 입력 토큰에는 캐시에서 읽은 토큰과 캐시에 쓴 토큰이 함께 들어가요.
 - 금액은 앱이 계산한 API 기준 금액이에요. 구독 요금제라면 실제로 청구되는 돈은 아니고, 사용량을 가늠하는 값이에요.
@@ -30,7 +30,7 @@ A Claude Code mod that shows, above the prompt, the tokens and cost of each inst
 
 - **Claude Code 데스크톱 앱** (모드 기능이 들어간 최신 버전). 웹(claude.ai)이나 모바일 앱에서는 보이지 않아요.
 - **5시간 / 주간 한도 줄**은 Pro·Max 같은 구독 요금제로 로그인했을 때만 나와요. API 키로 쓰면 이 줄 없이 토큰·금액 줄만 보여요.
-- 한도가 다시 채워지는 시각은 항상 **한국 시간(KST)** 으로 보여요.
+- 한도가 다시 채워지는 시각은 **내 컴퓨터 시간대 기준**으로 보여요.
 
 ## 설치
 
@@ -38,14 +38,14 @@ Claude Code 입력창에 차례로 입력하세요.
 
 ```
 /plugin marketplace add Jeong-HunHee/claude-token-meter
-/plugin install token-meter@my-mods
+/plugin install token-meter@hunhee-mods
 ```
 
 터미널에서는 이렇게 해도 돼요.
 
 ```
 claude plugin marketplace add Jeong-HunHee/claude-token-meter
-claude plugin install token-meter@my-mods --scope user
+claude plugin install token-meter@hunhee-mods --scope user
 ```
 
 설치한 뒤 앱을 다시 시작하고, 지시를 하나 끝내면 표시가 나타나요.
@@ -53,8 +53,8 @@ claude plugin install token-meter@my-mods --scope user
 ## 잠깐 끄기 / 다시 켜기
 
 ```
-claude plugin disable token-meter@my-mods
-claude plugin enable token-meter@my-mods
+claude plugin disable token-meter@hunhee-mods
+claude plugin enable token-meter@hunhee-mods
 ```
 
 끄거나 켠 뒤에는 앱을 다시 시작하세요.
@@ -64,15 +64,15 @@ claude plugin enable token-meter@my-mods
 Claude Code 입력창에 차례로 입력하세요.
 
 ```
-/plugin uninstall token-meter@my-mods
-/plugin marketplace remove my-mods
+/plugin uninstall token-meter@hunhee-mods
+/plugin marketplace remove hunhee-mods
 ```
 
 터미널에서는 이렇게 해도 돼요.
 
 ```
-claude plugin uninstall token-meter@my-mods
-claude plugin marketplace remove my-mods
+claude plugin uninstall token-meter@hunhee-mods
+claude plugin marketplace remove hunhee-mods
 ```
 
 1. 첫 줄은 모드를 지워요.
