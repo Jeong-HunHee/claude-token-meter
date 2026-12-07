@@ -37,14 +37,14 @@ A Claude Code mod that shows, above the prompt, the tokens and cost of each inst
 Claude Code 입력창에 차례로 입력하세요.
 
 ```
-/plugin marketplace add Jeong-HunHee/claude-token-meter
+/plugin marketplace add Jeong-HunHee/maveon-plugins
 /plugin install token-meter@maveon
 ```
 
 터미널에서는 이렇게 해도 돼요.
 
 ```
-claude plugin marketplace add Jeong-HunHee/claude-token-meter
+claude plugin marketplace add Jeong-HunHee/maveon-plugins
 claude plugin install token-meter@maveon --scope user
 ```
 
@@ -94,7 +94,7 @@ claude plugin marketplace remove maveon
 
 - `hooks/register.tsx` — 토큰을 세고 표시를 그리는 코드
 - `types/index.d.ts` — 모드가 세션에 저장하는 값의 형식
-- `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` — 설치용 정보
+- `.claude-plugin/plugin.json` — 설치용 정보 (설치 목록은 [maveon-plugins](https://github.com/Jeong-HunHee/maveon-plugins)에 있어요)
 
 ## 라이선스
 
