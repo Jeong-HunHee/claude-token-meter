@@ -5,6 +5,7 @@
   "author": {
     "name": "Jeong-HunHee"
   },
+  "homepage": "https://maveon.kr",
   "license": "MIT",
   "types": "./types/index.d.ts"
 }
