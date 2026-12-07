@@ -1,0 +1,10 @@
+{
+  "name": "token-meter",
+  "version": "0.2.6",
+  "description": "Shows each instruction's tokens and cost, session totals, and plan usage limits above the prompt",
+  "author": {
+    "name": "Jeong-HunHee"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
