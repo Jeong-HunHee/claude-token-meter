@@ -14,7 +14,6 @@ const total = atom({ plugin: 'token-meter', key: 'total' } as const, { input: 0,
 const limits = atom({ plugin: 'token-meter', key: 'limits' } as const, null)
 
 const SEP = '   │  '
-const KST = 9 * 3600 * 1000
 const LIMIT_NAMES: Record<string, string> = { five_hour: '5시간', seven_day: '주간' }
 
 // 52 -> 52, 15,490 -> 15.5K, 197,240 -> 197K, 6,529,898 -> 6.53M
@@ -33,17 +32,17 @@ const bar = (percent: number) => {
   return '▰'.repeat(filled) + '▱'.repeat(10 - filled)
 }
 
-// A reset time in Korea Standard Time: the time alone when it is today there.
+// A reset time in the computer's own time zone: the time alone when it is today.
 const resetText = (iso: string, nowMs: number) => {
-  const d = new Date(Date.parse(iso) + KST)
-  const now = new Date(nowMs + KST)
+  const d = new Date(iso)
+  const now = new Date(nowMs)
   const pad = (n: number) => String(n).padStart(2, '0')
-  const time = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}`
   const isToday =
-    d.getUTCFullYear() === now.getUTCFullYear() &&
-    d.getUTCMonth() === now.getUTCMonth() &&
-    d.getUTCDate() === now.getUTCDate()
-  return isToday ? time : `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${time}`
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate()
+  return isToday ? time : `${d.getMonth() + 1}/${d.getDate()} ${time}`
 }
 
 export const register: Register = on => {
