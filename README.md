@@ -28,22 +28,31 @@ Claude Code 입력창에 차례로 입력하세요.
 
 ```
 /plugin marketplace add Jeong-HunHee/claude-token-meter
-/plugin install token-meter@my-mods
+/plugin install token-meter@hunhee-mods
 ```
 
 터미널에서는 이렇게 해도 돼요.
 
 ```
 claude plugin marketplace add Jeong-HunHee/claude-token-meter
-claude plugin install token-meter@my-mods --scope user
+claude plugin install token-meter@hunhee-mods --scope user
 ```
 
 설치한 뒤 앱을 다시 시작하고, 지시를 하나 끝내면 표시가 나타나요.
 
+예전에 `token-meter@my-mods`로 설치했다면, 아래처럼 지우고 다시 설치하세요.
+
+```
+/plugin uninstall token-meter@my-mods
+/plugin marketplace remove my-mods
+```
+
+그다음 위의 설치 순서를 다시 따라 하면 돼요.
+
 ## 끄기
 
 ```
-claude plugin disable token-meter@my-mods
+claude plugin disable token-meter@hunhee-mods
 ```
 
 ## 파일
